@@ -155,4 +155,5 @@ def sanitize_responses_payload(payload: dict) -> dict:
     sanitized = dict(payload)
     sanitized.pop("metadata", None)
     sanitized.pop("stream_options", None)
+    sanitized.pop("user", None)
     return sanitized

@@ -69,7 +69,7 @@ In Cursor BYOK:
 
 1. Cursor sends a request to `/v1/chat/completions`
 2. This project listens on that endpoint
-3. If the body looks like a Responses API payload, it forwards to `UPSTREAM_BASE_URL` (default `/v1/responses`)
+3. If the body looks like a Responses API payload, it forwards to `UPSTREAM_BASE_URL` (default `/v1/responses`). The bridge removes the top-level `user` field but keeps messages with `role: "user"`. Regular Chat Completions requests are unaffected.
 4. When the upstream returns a Responses API result, this project converts it into Chat Completions format
 5. The converted response is returned to Cursor
 
