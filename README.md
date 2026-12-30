@@ -69,7 +69,7 @@ RELAY_API_KEY=change-me-to-a-long-random-string
 
 1. Cursor 把请求发到 `/v1/chat/completions`
 2. 这个项目监听这个接口
-3. 如果请求体看起来是 Responses API 风格，就转发到 `UPSTREAM_BASE_URL`（默认就是 `/v1/responses`）
+3. 如果请求体看起来是 Responses API 风格，就转发到 `UPSTREAM_BASE_URL`（默认就是 `/v1/responses`）。转发前移除顶层的 `user` 参数，保留消息中的 `role: "user"`。普通 Chat Completions 请求不受影响。
 4. 上游返回 Responses API 的结果后，这个项目再把响应转换成 Chat Completions 格式
 5. 最终返回给 Cursor，让它继续按 Completions 的方式处理
 
